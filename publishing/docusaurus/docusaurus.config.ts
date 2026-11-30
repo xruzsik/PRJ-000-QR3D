@@ -25,6 +25,14 @@ const config: Config = {
     locales: ['sk', 'en'],
   },
 
+  // Diagramy v dokumentácii: bloky ```mermaid sa vykreslia ako obrázok.
+  markdown: {
+    mermaid: true,
+  },
+  themes: ['@docusaurus/theme-mermaid'],
+  // Bez tohto padá prejdenie myšou nad diagramom (viď súbor).
+  clientModules: [require.resolve('./src/clientModules/d3-transition.js')],
+
   presets: [
     [
       'classic',

@@ -57,6 +57,26 @@ regenerate them or change the thickness:
 python content/tools/qr_pdf_to_stl.py content/markers/animals.pdf content/markers/3d --base 2.0 --relief 0.8
 ```
 
+#### Creality K1C (one nozzle, 0.35 mm layers)
+
+`content/markers/3d-k1c/` has lighter plates for the K1C: 132 × 132 × 1.75 mm,
+a 1.05 mm white base (3 layers of 0.35 mm, first layer 0.35 mm too) with the
+dark modules raised 0.7 mm (2 layers), about 22 cm³ of filament per plate. The
+two folders hold the same plates; they differ in how they are printed:
+
+| Folder | How to print |
+|---|---|
+| `one-colour/` | all white, no pause; then blacken only the tops of the raised modules, e.g. press the plate face down on a sheet rolled with matte black paint, or use a hard rubber roller |
+| `two-colour/` | add a pause / filament change before layer 4 (1.40 mm) and swap white for black |
+
+Both bend a little: glue or screw them to something stiff, since the app
+assumes a flat square. To regenerate them:
+
+```bash
+python content/tools/qr_pdf_to_stl.py content/markers/animals.pdf content/markers/3d-k1c/one-colour --base 1.05 --relief 0.7 --layer 0.35 --one-piece
+python content/tools/qr_pdf_to_stl.py content/markers/animals.pdf content/markers/3d-k1c/two-colour --base 1.05 --relief 0.7 --layer 0.35 --one-piece
+```
+
 ## Layout
 
 | Path | What |

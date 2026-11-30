@@ -15,12 +15,30 @@ Each code gives three files in OUT_DIR:
                                          as one object with two parts).
   qr-<id>-preview.png  top view, to scan off the screen before printing.
 
+With --inlay DEPTH the dark modules are sunk DEPTH mm into a flat plate of
+--base mm instead (flush top), giving instead of the three STLs:
+
+  qr-<id>-inlay-white.stl  white plate with DEPTH mm deep pockets for the modules
+  qr-<id>-inlay-black.stl  dark modules that fill the pockets
+                           (both colours print in the same layers, so this needs
+                           a multi-material printer; the white part alone can
+                           also be printed and its pockets painted black)
+
 Sizes are in millimetres. The QR symbol keeps its printed edge (100 mm on
 animals.pdf), which must stay as `qrSizeMeters` in route.json: the app works
 out distances from it.
 
 Usage:
   python qr_pdf_to_stl.py SHEET.pdf OUT_DIR [--base 2.0] [--relief 0.8] [--quiet 4]
+  python qr_pdf_to_stl.py SHEET.pdf OUT_DIR --base 4.0 --inlay 2.0
+  python qr_pdf_to_stl.py SHEET.pdf OUT_DIR --base 1.6 --inlay 0.7 --layer 0.35
+
+--layer H rounds every height to whole print layers of H mm (at least one), so
+the slicer doesn't round the plate or the pockets itself.
+
+--one-piece writes only the file a single-nozzle printer needs, as qr-<id>.stl:
+the raised plate (one filament change), or with --inlay the white plate with
+pockets (one colour; paint the pockets black).
 """
 import argparse
 import pathlib
@@ -155,7 +173,27 @@ def main():
     ap.add_argument("--base", type=float, default=2.0, help="white base thickness, mm (default 2.0)")
     ap.add_argument("--relief", type=float, default=0.8, help="height of the dark modules above the base, mm (default 0.8)")
     ap.add_argument("--quiet", type=int, default=4, help="white margin around the code, in modules (default 4, the QR minimum)")
+    ap.add_argument("--inlay", type=float, metavar="DEPTH",
+                    help="sink the dark modules DEPTH mm into a flat --base mm plate instead of raising them")
+    ap.add_argument("--one-piece", action="store_true",
+                    help="write only qr-<id>.stl (raised plate, or with --inlay the white plate with pockets)")
+    ap.add_argument("--layer", type=float, metavar="H",
+                    help="print layer height, mm: round --base, --relief and --inlay to whole layers")
     args = ap.parse_args()
+    if args.layer:
+        def snap(name):
+            value = getattr(args, name)
+            if value is None:
+                return
+            layers = max(1, round(value / args.layer))
+            snapped = round(layers * args.layer, 4)
+            if snapped != value:
+                print(f"--{name} {value:g} mm -> {snapped:g} mm ({layers} layers of {args.layer:g} mm)")
+            setattr(args, name, snapped)
+        for name in ("base", "inlay") if args.inlay is not None else ("base", "relief"):
+            snap(name)
+    if args.inlay is not None and not 0 < args.inlay < args.base:
+        sys.exit("--inlay must be more than 0 and less than --base")
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     pages = list(read_pages(args.pdf.read_bytes()))
@@ -170,20 +208,38 @@ def main():
         module = symbol_mm / n
         dark = {(c + q, r + q): None for r in range(n) for c in range(n) if grid[r][c]}
         plate = {(c, r): None for r in range(size) for c in range(size)}
-        top = args.base + args.relief
-
-        parts = {
-            f"qr-{code_id}.stl": prism_mesh(plate, lambda cell: (0.0, top if cell in dark else args.base)),
-            f"qr-{code_id}-base.stl": prism_mesh(plate, lambda cell: (0.0, args.base)),
-            f"qr-{code_id}-modules.stl": prism_mesh(dark, lambda cell: (args.base, top)),
-        }
+        cell_area = module * module
+        if args.inlay is None:
+            top = args.base + args.relief
+            parts = {
+                f"qr-{code_id}.stl": prism_mesh(plate, lambda cell: (0.0, top if cell in dark else args.base)),
+                f"qr-{code_id}-base.stl": prism_mesh(plate, lambda cell: (0.0, args.base)),
+                f"qr-{code_id}-modules.stl": prism_mesh(dark, lambda cell: (args.base, top)),
+            }
+            white = len(plate) * cell_area * args.base
+            black = len(dark) * cell_area * args.relief
+        else:
+            top = args.base
+            floor = args.base - args.inlay  # bottom of the pockets
+            parts = {
+                f"qr-{code_id}-inlay-white.stl": prism_mesh(plate, lambda cell: (0.0, floor if cell in dark else top)),
+                f"qr-{code_id}-inlay-black.stl": prism_mesh(dark, lambda cell: (floor, top)),
+            }
+            white = (len(plate) * top - len(dark) * args.inlay) * cell_area
+            black = len(dark) * cell_area * args.inlay
+        if args.one_piece:
+            first = next(iter(parts.values()))  # the raised plate, or the white plate with pockets
+            parts = {f"qr-{code_id}.stl": first}
+            if args.inlay is not None:
+                black = 0.0  # painted, not printed
         for name, tris in parts.items():
             if not check_closed(tris):
                 sys.exit(f"{name}: mesh is not closed (bug)")
             write_stl(args.out_dir / name, tris, module, f"{payload} {name}")
         write_preview_png(args.out_dir / f"qr-{code_id}-preview.png", dark, size)
         print(f"{payload}: {n}x{n} modules of {module:.3f} mm, symbol {symbol_mm:g} mm, "
-              f"plate {size * module:.1f} x {size * module:.1f} x {top:g} mm -> qr-{code_id}*.stl")
+              f"plate {size * module:.1f} x {size * module:.1f} x {top:g} mm, "
+              f"white {white / 1000:.1f} cm3 + black {black / 1000:.1f} cm3 -> qr-{code_id}*.stl")
 
 
 if __name__ == "__main__":

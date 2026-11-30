@@ -150,7 +150,7 @@ fm_reserved2: ""
 | T8 | Svetelné podmienky | test na priamom slnku, v tieni, pri zamračenom počasí | QR sa načíta a postavička sa zobrazí | [doplniť] |
 | T9 | Úvodná obrazovka | spustiť aplikáciu, nájsť 1 postavičku, vrátiť sa tlačidlom Späť | zastávky v poradí, nájdená s menom a ✓, ostatné „???“; tlačidlo *Pokračovať*; kamera beží až po ťuknutí (US-08, US-09) | [doplniť] |
 | T10 | Nápoveda | po *Začať* mieriť 5 s mimo kódu; potom zakryť objektív | zobrazí sa tip „priblíž sa ku kódu…“; so zakrytým objektívom po 2 s „je tu príliš tma…“; po nájdení kódu zmizne (US-07) | [doplniť] |
-| T11 | 3D tlačená QR doska | skontrolovať rozmer (QR 100 mm) a rovinnosť; naskenovať z 0,5 / 1 / 2 m, pod uhlom, na slnku aj v tieni; porovnať s papierom | kód sa načíta ako papierový (K1), postavička stojí na zemi pod kódom na stĺpiku | [doplniť] |
+| T11 | 3D tlačená QR doska | vytlačiť na K1C jednu dosku (dvojfarebnú, prípadne aj jednofarebnú so začiernenými štvorčekmi); skontrolovať rozmer (QR 100 mm, doska 1,75 mm) a rovinnosť; naskenovať z 0,5 / 1 / 2 m, pod uhlom, na slnku aj v tieni; porovnať s papierom | kód sa načíta ako papierový (K1), postavička stojí na zemi pod kódom na stĺpiku | [doplniť] |
 | T12 | Prehriatie a batéria | 30 min hry vonku, raz aj pri nabíjaní; sledovať pokles batérie | pri prehriatí upozornenie „Telefón je horúci…“, aplikácia nespadne (NFR-07) | [doplniť] |
 
 ## 🤖 Automatické testy (unit testy)

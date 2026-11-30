@@ -188,7 +188,7 @@ smvit-ar:fox
 - Krátky obsah = menší a ľahšie čitateľný QR kód aj z väčšej vzdialenosti.
 - Kód má presne **10 × 10 cm** (bez bieleho okraja), lebo z jeho veľkosti aplikácia počíta vzdialenosť.
 - Kód má **25 × 25 modulov** (verzia 2, modul 4 mm) a opravu chýb **Q** (prečíta sa aj pri ~25 % poškodenia). Najmenší kód 21 × 21 nemá zarovnávací štvorček, takže štvrtý roh sa pri naklonení určil nepresne.
-- Na trase kódy **tlačíme na 3D tlačiarni v laboratóriu**: doska 132 × 132 × 2,8 mm: biely podklad 2 mm a čierne moduly vyvýšené o 0,8 mm (STL v `src/content/markers/3d/`). Na testy pri stole stačí PDF s kontrolným pravítkom.
+- Na trase kódy **tlačíme na 3D tlačiarni Creality K1C v laboratóriu** (D-11, D-12): doska **132 × 132 × 1,75 mm**: biely podklad 1,05 mm (3 vrstvy po 0,35 mm) a čierne štvorčeky vystúpené o 0,7 mm (2 vrstvy), ~22 cm³ filamentu na dosku (STL v `src/content/markers/3d-k1c/`). Dve verzie s rovnakým tvarom: **dvojfarebná** – pauza pred 4. vrstvou (1,40 mm) a výmena bieleho filamentu za čierny; **jednofarebná** – celá biela, vrchy štvorčekov sa potom začiernia (pritlačením na rozvaľkanú farbu). Doska je tenká, preto sa prilepí alebo priskrutkuje na tuhý podklad. Na testy pri stole stačí PDF s kontrolným pravítkom.
 - *Rozšírenie:* kód s URL, ktorý bežný fotoaparát otvorí ako webovú stránku o hre (US-13).
 
 

@@ -164,8 +164,8 @@ fm_reserved2: ""
 - Regióny už dnes financujú QR kódy na náučných chodníkoch – zákazník existuje.
 
 ## 5. Tím *(cca 0,5 min)*
-- **Dániel Ruzsik (ST043)** – Project Lead, Android vývoj (Kotlin, ARCore), dokumentácia. Skaut a turista – cieľovú skupinu pozná z praxe.
-- **Lukáš Šebök (ST045)** – 3D postavičky (Blender), UI, QR kódy na tlač.
+- **Dániel Ruzsik (ST043)** – Project Lead, Architect: koordinácia, návrh riešenia, dokumentácia, QR dosky na 3D tlač. Skaut a turista – cieľovú skupinu pozná z praxe.
+- **Lukáš Šebök (ST045)** – Designer, Developer: Android aplikácia (Kotlin, ARCore), 3D postavičky (Blender), UI.
 - **Čo už máme:** funkčnú aplikáciu – 4 animované zvieratá pri QR kódoch, zbierku, odznak; zviera po nájdení ide s hráčom.
 
 ## 6. Call to action *(cca 0,5 min)*

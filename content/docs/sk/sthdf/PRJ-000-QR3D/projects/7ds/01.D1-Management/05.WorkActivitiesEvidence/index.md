@@ -140,7 +140,9 @@ Denník práce tímu. Nový záznam pridávame **hore**. Podrobnosti o zmenách 
 
 | Dátum | Kto | Čo sme urobili | Výstup / odkaz |
 |-------|-----|----------------|----------------|
-| 23.11.2026 | Dániel Ruzsik | dokumentácia zosúladená s kódom po `fc3223b` a s 3D tlačou QR kódov (D4–D7, rozhodnutie R-11, riziká R11–R12, NFR, Q12, KNIFE, Summary) | [D5 – Implementation](../../05.D5-Implementation/index.md) |
+| 30.11.2026 | Dániel Ruzsik | dokumentácia doplnená o QR dosky pre K1C (rozhodnutie D-12, D4, D5, D6, NFR-10, Q12, Resources, HowTo) | [D4 – Design](../../04.D4-Design/index.md) |
+| 30.11.2026 | Dániel Ruzsik | QR dosky pre Creality K1C – 1,75 mm, výšky na vrstvy 0,35 mm, jednofarebná a dvojfarebná verzia; skript `qr_pdf_to_stl.py` rozšírený o `--inlay`, `--layer`, `--one-piece` | commit `53d1fe0` |
+| 23.11.2026 | Dániel Ruzsik | dokumentácia zosúladená s kódom po `fc3223b` a s 3D tlačou QR kódov (D4–D7, rozhodnutie D-11, riziká R11–R12, NFR, Q12, KNIFE, Summary) | [D5 – Implementation](../../05.D5-Implementation/index.md) |
 | 23.11.2026 | Lukáš Šebök | QR kódy 25 × 25 s opravou chýb Q (nové `animals.pdf` a z neho pregenerované 3D dosky), postavičky na zemi pod kódom, šetrenie batérie a upozornenie pri prehriatí, návrat vzdialenej postavičky, tipy s príčinou výpadku sledovania, aplikácia bez prístupu na internet; 57 unit testov (commity `ee0bc02`–`fc3223b`) | [D5 – Implementation](../../05.D5-Implementation/index.md) |
 | 23.11.2026 | Dániel Ruzsik | QR kódy ako dosky na 3D tlač (STL, skript `qr_pdf_to_stl.py`), príprava tlače v PrusaSlicer | commit `9b8c696` |
 | 23.11.2026 | Dániel Ruzsik | dokumentácia zosúladená s kódom po commite `277b3ca` (route.json, úvodná obrazovka, nápoveda, 48 testov) v D4–D7, SDLC, Q12, KNIFE a Summary | [D5 – Implementation](../../05.D5-Implementation/index.md) |
@@ -149,7 +151,7 @@ Denník práce tímu. Nový záznam pridávame **hore**. Podrobnosti o zmenách 
 | 16.11.2026 | Dániel Ruzsik | dokumentácia zosúladená s kódom (D3–D6, KNIFE, Summary, požiadavky, Q12) | [D5 – Implementation](../../05.D5-Implementation/index.md) |
 | 15.11.2026 | Dániel Ruzsik | koncepty deliverables: Project Summary (nové zameranie), KNIFE článok o umiestnení AR objektu ku QR kódu, obsah pitchu; kontrola a opravy dokumentácie | commit `d528ec0`, [Project Summary](../../../../students/project-summary/index.md) |
 | 09.11.2026 | Dániel Ruzsik | 7Ds prepísané na „Postavičky na trase“ (ciele, plán, rozhodnutia, riziká, stakeholderi, analýza, návrh) | commit `76490fc` |
-| 02.11.2026 | tím | **zmena zamerania projektu** na turistickú hru so zbieraním AR postavičiek; prepis 7Ds | [Decisions – R-07](../04.Decisions/index.md) |
+| 02.11.2026 | tím | **zmena zamerania projektu** na turistickú hru so zbieraním AR postavičiek; prepis 7Ds | [Decisions – D-07](../04.Decisions/index.md) |
 | 02.11.2026 | tím | Android aplikácia (Kotlin, ARCore): nájde QR kód a položí naň kocku | [D5 – Implementation](../../05.D5-Implementation/index.md) |
 | 02.11.2026 | tím | prieskum existujúcich riešení (AR QR platformy, Munzee, QR na náučných chodníkoch) | [D3 – Analysis](../../03.D3-Analysis/index.md) |
 | 02.11.2026 | Dániel Ruzsik | 7Ds texty (pôvodná verzia), diagram architektúry | commit `d9d5dbf` |

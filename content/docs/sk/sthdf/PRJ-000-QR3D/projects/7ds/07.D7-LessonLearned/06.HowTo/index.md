@@ -159,6 +159,14 @@ Po každej úprave v `content/docs/` treba znova skopírovať obsah (2. riadok, 
 make knifes-new ID=K000XXX name="nazov-clanku" title="Názov článku" LOCALE=sk
 ```
 
+## Vytlačiť QR dosku na Creality K1C
+1. V Creality Print importovať `src/content/markers/3d-k1c/two-colour/qr-fox.stl` (alebo `one-colour/`), mierka **100 %**, rozmer **132 × 132 × 1,75 mm**.
+2. Výška vrstvy **0,35 mm**, aj pre prvú vrstvu (výšky v modeli sú na celé vrstvy).
+3. **Dvojfarebná:** po slicovaní na posuvníku vrstiev pravý klik na **4. vrstvu (1,40 mm)** → *Add Pause*; pri pauze vymeniť biely filament za čierny.
+4. **Jednofarebná:** tlačiť celú bielou; potom dosku pritlačiť lícom na sklo s rozvaľkanou matnou čiernou farbou – farba chytí len na vystúpené štvorčeky.
+5. Pred tlačou naskenovať mobilom náhľad `qr-fox-preview.png`; po tlači skúsiť dosku v aplikácii (test T11).
+6. Iná hrúbka alebo výška vrstvy: `python content/tools/qr_pdf_to_stl.py content/markers/animals.pdf OUT --base 1.05 --relief 0.7 --layer 0.35 --one-piece` (v priečinku `src/`).
+
 ## Publikovať na GitHub Pages
 
 Zlúčiť zmeny z `dev` do `main` cez Pull Request – publikovanie prebehne automaticky (GitHub Actions). Stav je vidieť v záložke **Actions**.

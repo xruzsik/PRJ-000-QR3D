@@ -145,12 +145,12 @@ Vytvoriť Android aplikáciu **„Postavičky na trase“**, ktorá premení tur
 | # | Cieľ | Ako overíme splnenie |
 |---|------|----------------------|
 | G1 | Nájsť QR kód v obraze kamery a určiť jeho polohu v priestore | aplikácia položí objekt na QR kód *(✅ hotové – kocka na QR)* |
-| G2 | Umiestniť postavičku **vo vzťahu ku QR kódu** (napr. 1 m vedľa, na zemi) | postavička stojí na správnom mieste a „neuteká“ pri pohybe mobilu |
-| G3 | Rôzne postavičky pre rôzne zastávky | každý QR kód trasy zobrazí inú postavičku s krátkym textom o mieste |
-| G4 | Zbierka | naskenované postavičky sa uložia a ostanú aj po reštarte aplikácie |
-| G5 | Cieľ a odznak | po nazbieraní všetkých postavičiek trasy aplikácia udelí odznak |
-| G6 | Offline režim | celá hra funguje bez internetu (v horách býva slabý signál) |
-| G7 | Testovacia trasa | 3–5 QR kódov na krátkej trase, otestované s používateľmi |
+| G2 | Umiestniť postavičku **vo vzťahu ku QR kódu** (napr. 1 m vedľa, na zemi) | postavička stojí na správnom mieste a „neuteká“ pri pohybe mobilu *(🔄 vedľa kódu a na zemi pod kódom funguje pri stole, test vonku chýba)* |
+| G3 | Rôzne postavičky pre rôzne zastávky | každý QR kód trasy zobrazí inú postavičku s krátkym textom o mieste *(✅ 4 zvieratá s príbehom)* |
+| G4 | Zbierka | naskenované postavičky sa uložia a ostanú aj po reštarte aplikácie *(✅)* |
+| G5 | Cieľ a odznak | po nazbieraní všetkých postavičiek trasy aplikácia udelí odznak *(✅)* |
+| G6 | Offline režim | celá hra funguje bez internetu (v horách býva slabý signál) *(🔄 aplikácia nemá prístup na internet; v teréne netestované)* |
+| G7 | Testovacia trasa | 3–5 QR kódov na krátkej trase, otestované s používateľmi *(⏳ QR dosky pre 3D tlač pripravené, trasa nevybraná)* |
 | G8 | Dokumentácia podľa KNIFE (7Ds, SDLC, Q12) a 1 KNIFE článok | všetky deliverables vyplnené a publikované na GitHub Pages |
 | G9 *(bonus)* | Overenie polohy cez GPS | postavičku získa len ten, kto je naozaj pri zastávke |
 | G10 *(bonus)* | Body a viac trás | body za trasu, výber z viacerých trás |

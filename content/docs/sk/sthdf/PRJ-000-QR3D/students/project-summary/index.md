@@ -154,7 +154,7 @@ fm_reserved2: ""
 | ST ID | Meno | Rola v tíme | Kompetencie |
 |-------|------|-------------|-------------|
 | ST043 | Dániel Ruzsik | Project Lead, Architect | koordinácia, dokumentácia (7Ds, SDLC, Q12) |
-| ST045 | Lukáš Šebök | Designer, Developer | 3D postavičky (Blender, GLB), UI aplikácie, príprava QR kódov na tlač |
+| ST045 | Lukáš Šebök | Designer, Developer | Android aplikácia (Kotlin, ARCore), 3D postavičky (Blender, GLB), UI aplikácie, príprava QR kódov na tlač |
 
 ## 3️⃣ Motivácia tímu
 
@@ -187,8 +187,8 @@ fm_reserved2: ""
   3. **Obsah trasy** – postavičky, modely, umiestnenia, príbehy a poradie zastávok v súbore `route.json` v aplikácii (mení sa bez zásahu do kódu); QR kód nesie len `smvit-ar:<id>`.
   4. **Úvodná obrazovka** – zastávky trasy, postup v zbierke a bezpečnostné upozornenie; kamera sa zapne až po *Začať*.
   5. **Zbierka a odznak** – lokálne uloženie získaných postavičiek, odznak po nájdení všetkých.
-  6. **Fyzická časť** – QR kódy (10 × 10 cm, 25 × 25 modulov) vytlačené na 3D tlačiarni v laboratóriu ako plastové dosky na testovacej trase.
-- **Technológie:** Kotlin, Jetpack Compose, Google ARCore, ML Kit Barcode Scanning (čítanie QR), SceneView / Filament (3D), SharedPreferences (zbierka), GLB modely (Quaternius, CC0; vlastné v Blenderi), 3D tlač QR kódov (STL, PrusaSlicer). Kód: [`src/`](https://github.com/xruzsik/PRJ-000-QR3D/tree/main/src).
+  6. **Fyzická časť** – QR kódy (10 × 10 cm, 25 × 25 modulov) vytlačené na 3D tlačiarni Creality K1C v laboratóriu ako plastové dosky (132 × 132 × 1,75 mm) na testovacej trase.
+- **Technológie:** Kotlin, Jetpack Compose, Google ARCore, ML Kit Barcode Scanning (čítanie QR), SceneView / Filament (3D), SharedPreferences (zbierka), GLB modely (Quaternius, CC0; vlastné v Blenderi), 3D tlač QR kódov (STL, Creality K1C). Kód: [`src/`](https://github.com/xruzsik/PRJ-000-QR3D/tree/main/src).
 - **Mimo rozsahu MVP:** iOS, používateľské účty a online rebríček, editor trás pre správcov, trvalé rozmiestnenie QR kódov v teréne.
 - **Rozšírenia (ak zostane čas):** overenie polohy cez GPS (proti „zbieraniu“ z fotiek kódov), body a viac trás, webová stránka pre tých, čo naskenujú kód bez aplikácie.
 

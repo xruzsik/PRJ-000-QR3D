@@ -148,7 +148,8 @@ fm_reserved2: ""
 - [x] Úvodná obrazovka trasy, bezpečnostné upozornenie a tip po 5 s (US-07, US-08, US-09) *(16.11.)*
 - [ ] Po výbere trasy doplniť do `route.json` `lengthKm` a `minutes` (US-08) a nastaviť `offset` / veľkosti postavičiek pre stĺpiky na trase
 - [x] QR kódy 25 × 25 a dosky na 3D tlač (STL) *(23.11.)*
-- [ ] Vytlačiť jednu 3D dosku, otestovať ju s aplikáciou (T11) a až potom zvyšné tri
+- [x] QR dosky pre Creality K1C (jednofarebná aj dvojfarebná verzia) *(30.11.)*
+- [ ] Vytlačiť na K1C jednu dosku (líška, `3d-k1c/two-colour/`), otestovať ju s aplikáciou (T11) a až potom zvyšné tri
 - [ ] Po teste s novými kódmi odstrániť dočasné aliasy `test_cube`, `test_cube_2` z `route.json`
 - [ ] Spustiť unit testy a zapísať výsledok do D6; vyplniť manuálne testy T1–T12
 - [ ] Zlúčiť vetvu `dev` do `main` (odkazy na `src/` v dokumentácii vedú na `main`)

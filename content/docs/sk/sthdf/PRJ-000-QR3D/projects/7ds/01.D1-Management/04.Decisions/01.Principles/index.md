@@ -138,13 +138,13 @@ fm_reserved2: ""
 
 | # | Princíp | Čo to znamená v praxi |
 |---|---------|------------------------|
-| P1 | **Jednoducho: stiahni, choď, skenuj** | žiadna registrácia ani nastavovanie; hra začne prvým naskenovaným kódom |
+| P1 | **Jednoducho: stiahni, choď, skenuj** | žiadna registrácia ani nastavovanie; úvodná obrazovka, ťuknutie na *Začať* a skenuje sa |
 | P2 | **Offline-first** | postavičky, texty aj zbierka sú v aplikácii; internet nie je potrebný |
 | P3 | **Hra so zmyslom** | každá postavička nesie krátku informáciu o mieste, kde sa objavila |
 | P4 | **Jednoduché pre správcu trasy** | obec alebo klub len vytlačí a umiestni QR kódy |
 | P5 | **Rešpekt k prírode** | QR kódy umiestňujeme len s povolením správcu územia; zastávky sú na značenom chodníku, hra nikoho nevedie mimo neho |
 | P6 | **Bezpečnosť** | hra nenúti pozerať do mobilu počas chôdze – skenuje sa až pri zastávke |
-| P7 | **Súkromie** | poloha (GPS) sa používa len v telefóne na overenie zastávky, nikam sa neodosiela; nezbierame osobné údaje |
+| P7 | **Súkromie** | nezbierame osobné údaje; aplikácia nemá prístup na internet ani k polohe. Ak pridáme overenie cez GPS (bonus G9), poloha ostane len v telefóne |
 | P8 | **Otvorenosť** | kód a dokumentácia sú verejné (MIT / CC-BY) |
 
 ---

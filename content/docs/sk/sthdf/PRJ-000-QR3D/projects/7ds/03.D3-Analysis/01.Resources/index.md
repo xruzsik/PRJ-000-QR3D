@@ -140,8 +140,8 @@ fm_reserved2: ""
 
 | Člen | Rola | Zameranie |
 |------|------|-----------|
-| Dániel Ruzsik (ST043) | Project Lead, Developer | koordinácia, dokumentácia, Android aplikácia |
-| Lukáš Šebök (ST045) | 3D / Designer | 3D postavičky, UI aplikácie, príprava trasy a QR kódov |
+| Dániel Ruzsik (ST043) | Project Lead, Architect | koordinácia, návrh riešenia, dokumentácia (7Ds, SDLC, Q12), QR dosky na 3D tlač |
+| Lukáš Šebök (ST045) | Designer, Developer | Android aplikácia (Kotlin, ARCore), 3D postavičky, UI aplikácie, príprava QR kódov |
 
 ## ⏱️ Čas
 
@@ -154,7 +154,7 @@ fm_reserved2: ""
 |---------|-------|
 | Vývojové nástroje (Android Studio, Kotlin, ARCore, Blender) | 0 € (zadarmo / open source) |
 | Hosting dokumentácie a APK (GitHub) | 0 € |
-| Tlač a laminácia QR kódov pre testovaciu trasu | do 15 € |
+| Filament na 3D tlač QR dosiek (4 dosky × ~27 g PLA, tlačiareň Creality K1C v laboratóriu) | do 5 € |
 | Testovacie zariadenia | vlastné telefóny s Androidom a podporou ARCore |
 | Zverejnenie v Google Play *(mimo MVP)* | jednorazový poplatok za vývojársky účet |
 
@@ -162,6 +162,7 @@ fm_reserved2: ""
 
 - **Vývoj:** Android Studio, Kotlin, ARCore, knižnica na čítanie QR kódov (ML Kit / ZXing), Git
 - **3D:** Blender (úprava a zjednodušenie postavičiek, export do GLB)
+- **3D tlač QR kódov:** Creality K1C, Creality Print (slicer), Python skript `qr_pdf_to_stl.py` (PDF s kódmi → STL)
 - **Dokumentácia:** KNIFE šablóna, Docusaurus, GitHub Pages, draw.io
 
 ## 🧸 Zdroje 3D postavičiek

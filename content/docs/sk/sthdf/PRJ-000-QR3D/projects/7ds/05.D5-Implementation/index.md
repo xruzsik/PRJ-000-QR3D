@@ -195,9 +195,10 @@ src/
 ├── app/src/test/              # 57 unit testov
 └── content/
     ├── markers/               # QR kódy 25 × 25 na tlač (PDF, s pravítkom 10 cm)
-    │   └── 3d/                #   tie isté kódy ako dosky na 3D tlač (STL) + náhľady PNG
+    │   ├── 3d/                #   tie isté kódy ako dosky na 3D tlač (STL, 2 + 0,8 mm) + náhľady PNG
+    │   └── 3d-k1c/            #   ľahšie dosky pre Creality K1C (1,05 + 0,7 mm): one-colour/, two-colour/
     ├── qrsheet/               # PC nástroj, ktorý generuje PDF s kódmi
-    └── tools/                 # glTF → GLB, testovacia kocka, PDF s kódmi → STL dosky (qr_pdf_to_stl.py)
+    └── tools/                 # glTF → GLB, testovacia kocka, PDF s kódmi → STL dosky (qr_pdf_to_stl.py: --inlay, --layer, --one-piece)
 ```
 
 ## 🛠️ Technológie
@@ -212,7 +213,7 @@ src/
 | Obsah trasy | `assets/route.json` + vlastná čítačka JSON (`Json.kt`) | obsah sa mení bez zásahu do kódu; chyby v súbore nahlási aplikácia aj testy (s menom postavičky a poľa); testy overujú modely a názvy animácií |
 | Zbierka | SharedPreferences | stačí množina ID; funguje offline, prežije reštart |
 | 3D modely | GLB (Quaternius, CC0), Python skript na konverziu glTF → GLB | štandardný formát pre mobilné 3D |
-| QR kódy na trase | 3D tlač v laboratóriu: STL z PDF (`qr_pdf_to_stl.py`), PrusaSlicer | technológia z laboratória (požiadavka vedúceho), odolnejšie ako papier |
+| QR kódy na trase | 3D tlač na Creality K1C v laboratóriu: STL z PDF (`qr_pdf_to_stl.py`), Creality Print | technológia z laboratória (požiadavka vedúceho), odolnejšie ako papier |
 | Build | Gradle 9 (AGP 9.4, Kotlin 2.4), JDK 21 | |
 
 ## ✅ Stav implementácie
@@ -237,7 +238,7 @@ src/
 | Šetrenie batérie, varovanie pri prehriatí | ✅ | NFR-07; overiť na dlhšej trase |
 | Bez prístupu na internet | ✅ | NFR-08: sieťové oprávnenia odstránené |
 | QR kódy 25 × 25 (oprava chýb Q) | ✅ | PDF aj STL na 3D tlač v `content/markers/` |
-| 3D tlačené QR dosky | ⏳ | súbory hotové; vytlačiť a otestovať s aplikáciou |
+| 3D tlačené QR dosky | ⏳ | súbory pre K1C hotové (jednofarebná aj dvojfarebná verzia); vytlačiť a otestovať s aplikáciou (T11) |
 | Úvodná obrazovka trasy (zoznam zastávok, dĺžka) | 🔄 | US-08: obrazovka hotová; dĺžka a čas trasy chýbajú v `route.json` (`lengthKm`, `minutes`) |
 | Upozornenie na bezpečnosť pri chôdzi | ✅ | US-09: na úvodnej obrazovke; kamera sa zapne až po *Začať* |
 | Nápoveda (tipy) | ✅ | US-07: po 5 s bez kódu; po 2 s bez sledovania aj s príčinou (tma, rýchly pohyb, málo detailov) |
@@ -267,6 +268,7 @@ Legenda: ✅ hotovo · 🔄 rozpracované · ⏳ čaká
 | I-13 | **QR kód aspoň 25 × 25 (verzia 2), oprava chýb Q** | verzia 1 (21 × 21) nemá zarovnávací štvorček, čítačka štvrtý roh len odhadne; pri naklonení bol o 4–15 px vedľa a vlk s jeleňom sa odmietali. Q (~25 %) vydrží aj špinu a opotrebenie | najmenší kód (21 × 21, oprava M) |
 | I-14 | **Vzdialená postavička (nad 6 m) sa presunie k hráčovi** mimo záberu a pribehne | po skoku súradníc ARCore by inak cválala späť cez celé okolie | nechať ju dobehnúť |
 | I-15 | **Bez sieťových oprávnení** | aplikácia funguje celá offline; nič nemôže opustiť telefón (NFR-08) | ponechať oprávnenia z knižníc |
+| I-16 | **QR dosky generuje skript z PDF**, hrúbky zarovnané na celé vrstvy tlačiarne (`--layer 0.35`) | kód na doske je presne ten z PDF; slicer nemusí výšky zaokrúhľovať; zmena hrúbky je jeden príkaz | modelovať dosky ručne v Blenderi / Tinkercade |
 
 Väčšie rozhodnutia patria aj do [záznamu rozhodnutí](../01.D1-Management/04.Decisions/index.md).
 

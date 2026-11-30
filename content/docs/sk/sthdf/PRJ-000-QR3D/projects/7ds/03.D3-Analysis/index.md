@@ -150,11 +150,13 @@ fm_reserved2: ""
 
 ## ⚙️ Technické možnosti (Android, ARCore)
 
+*Pôvodná analýza pred prototypom. Čo sme nakoniec zvolili, je v rámčeku nižšie.*
+
 - **Nájdenie QR kódu:** obraz z kamery ARCore sa pošle do knižnice na čítanie kódov (napr. ML Kit Barcode Scanning alebo ZXing). Tá vráti obsah kódu a jeho rohy v obraze.
 - **Poloha kódu v priestore:** z rohov kódu v obraze a z údajov ARCore (hit test na rovinu, prípadne hĺbka) vypočítame polohu a natočenie kódu a vytvoríme **kotvu (Anchor)**.
 - **Umiestnenie postavičky:** postavičku postavíme vo vzťahu ku kotve – napr. 1 m vpravo od kódu a na najbližšiu rovinu (zem). Takto stojí vedľa stĺpika či stromu, nie „vo vzduchu“.
 - **Alternatíva:** ARCore *Augmented Images* – sleduje vopred známe obrázky. QR kódy však majú málo charakteristických bodov, preto ho len vyskúšame ako porovnanie.
-- **Obsah QR kódu:** len identifikátor zastávky (napr. odkaz `…/trasa/zastavka-3`) – kód je malý a ľahko čitateľný aj z diaľky.
+- **Obsah QR kódu:** len identifikátor zastávky – kód je malý a ľahko čitateľný aj z diaľky *(zvolili sme `smvit-ar:<id>`, nie URL)*.
 
 > ✅ **Ako sme sa rozhodli (prototyp, 16.11.2026):** čítanie QR cez **ML Kit**; polohu kódu počítame **sami zo 4 rohov a tlačenej veľkosti** – hit test, roviny ani hĺbku nepoužívame, lebo na Galaxy A53 zastavovali sledovanie. Kód nesie `smvit-ar:<id>`. Podrobnosti v [D5 – Implementation](../05.D5-Implementation/index.md).
 
@@ -163,7 +165,7 @@ fm_reserved2: ""
 1. Umiestnime QR kód vnútri a vonku (stena, stĺpik, strom), v rôznych veľkostiach (5 / 10 / 15 cm).
 2. Zmeriame, z akej vzdialenosti a uhla ho aplikácia nájde.
 3. Postavíme objekt 1 m vedľa kódu a sledujeme, či pri obchádzaní zostane na mieste.
-4. Porovnáme dva prístupy: kotva odvodená z QR kódu vs. ARCore Augmented Images.
+4. Porovnáme dva prístupy: kotva odvodená z QR kódu vs. ARCore Augmented Images. *(Neurobené: vlastný výpočet polohy zo 4 rohov fungoval, Augmented Images sme preto nenasadili.)*
 5. Výsledok: odporúčaná veľkosť kódu a spôsob ukotvenia → podklad pre návrh (D4) aj pre KNIFE článok.
 
 ## 🔗 Podrobnejšie

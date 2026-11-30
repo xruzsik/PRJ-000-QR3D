@@ -142,7 +142,7 @@ fm_reserved2: ""
 - **Body a rebríček** – súťaž medzi rodinami, triedami alebo oddielmi.
 - **Viac trás** – výber trasy v aplikácii, trasy podľa regiónov.
 - **Editor trás pre správcov** – obec alebo klub si sám pripraví zastávky a vytlačí QR kódy.
-- **Zvuky a animácie postavičiek** – postavička sa pohne alebo prehovorí.
+- **Zvuky postavičiek** – postavička zavrčí, zahúka alebo krátko prehovorí *(animácie státia, chôdze a cvalu už má)*.
 - **Viac jazykov** – SK / EN / HU podľa jazyka telefónu.
 - **Verzia pre iOS** – po overení na Androide.
 

@@ -234,7 +234,7 @@ Podlahu (kam postaviť postavičku, keď odíde od kódu) bez detekcie rovín od
 _(doplniť po M5: z akej vzdialenosti a uhla sa 10 cm kód nájde vonku, o koľko sa objekt posunie pri obchádzaní, slnko vs. tieň)_
 
 ## 💡 Tipy a poznámky
-- **Tlač na 100 %.** Ak tlačiareň kód zmenší na 9,5 cm, aplikácia ho postaví o 5 % ďalej. Na papier daj pravítko a skontroluj ho.
+- **Tlač na 100 %.** Ak tlačiareň kód zmenší na 9,5 cm, aplikácia ho postaví o 5 % ďalej. Na papier daj pravítko a skontroluj ho; pri 3D tlači skontroluj v sliceri mierku 100 % a rozmer dosky.
 - **Kód skenuj mierne zboku.** Pohľad presne kolmo je pre výpočet natočenia najmenej presný.
 - **Nepoužívaj najmenší QR kód (21 × 21).** Nemá zarovnávací štvorček, takže čítačka štvrtý roh len odhadne, akoby sa na kód pozerala kolmo. Pri naklonení bol roh o 4–15 px vedľa a poloha sa zahodila. Od 25 × 25 (verzia 2) je roh presný; vyššia oprava chýb (Q) navyše pomôže pri špine.
 - **Logiku drž mimo Androidu.** Výpočty polohy v čistom Kotline (vlastné `Vec3`, `Mat3`) sa dajú testovať na PC – v projekte ich overuje 57 unit testov.

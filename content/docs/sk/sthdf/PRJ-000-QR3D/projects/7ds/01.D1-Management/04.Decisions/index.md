@@ -148,19 +148,20 @@ fm_reserved2: ""
 
 | # | Rozhodnutie | Prečo | Alternatíva, ktorú sme zamietli | Dátum | Stav |
 |---|-------------|-------|----------------------------------|-------|------|
-| R-01 | ~~Príbeh „Okno do minulosti“ – vzdelávací doplnok pre múzeá~~ | – | – | 02.11.2026 | ❌ nahradené R-07 |
-| R-02 | ~~Webová stránka namiesto natívnej aplikácie~~ | – | – | 02.11.2026 | ❌ nahradené R-08 |
-| R-03 | ~~Dáta 3D modelu priamo v QR kóde (v URL za `#`)~~ | – | – | 02.11.2026 | ❌ nahradené R-09 |
-| R-04 | Dokumentácia na GitHub Pages | zadarmo, bez servera, rovnaký repozitár ako kód | vlastný server | 26.10.2026 | ✅ |
-| R-05 | Kód aplikácie v priečinku `app/` v tom istom repozitári | jeden odkaz pre vyučujúceho, dokumentácia a kód spolu | samostatný repozitár | 02.11.2026 | ✅ |
-| R-06 | ~~Zobrazenie cez three.js / `model-viewer`~~ | – | – | 02.11.2026 | ❌ nahradené R-08 |
-| **R-07** | **Zmena zamerania: turistická hra so zbieraním AR postavičiek namiesto vzdelávacieho nástroja pre múzeá** | funkčný prototyp (kocka na QR) ukázal, že AR v priestore je silnejší zážitok ako samotný model; motivácia k pohybu je širší problém; obce a regióny už dnes platia za QR kódy na trasách | pokračovať s múzeom („Okno do minulosti“); spojiť obe myšlienky (odložené) | 02.11.2026 | ✅ |
-| **R-08** | **Natívna Android aplikácia v Kotline s ARCore** | AR so sledovaním priestoru, zbierka uložená v telefóne, plná kontrola nad umiestnením postavičky; tím už má funkčný prototyp | webová aplikácia (WebXR – slabšia podpora), Unity (väčšia aplikácia, nová technológia pre tím) | 02.11.2026 | ✅ |
-| **R-09** | **QR kód nesie len identifikátor zastávky, postavičky sú uložené v aplikácii** | kód je malý a ľahko čitateľný; postavičky môžu byť detailné; funguje offline | 3D model priamo v QR (kapacita max. cca 3 KB) | 02.11.2026 | ✅ |
-| **R-11** | **QR kódy na trase tlačíme na 3D tlačiarni v laboratóriu** | vedúci odporučil použiť technológiu z laboratória; doska z plastu vydrží dážď lepšie ako papier; kód sa vygeneruje z toho istého PDF, takže je rovnaký | zalaminovaný papier, UV odolné nálepky | 23.11.2026 | ✅ |
-| R-10 | Overenie polohy cez GPS ako bonus | bráni „zbieraniu z gauča“, ale nie je nutné pre MVP | povinné GPS od začiatku | [dátum] | ⏳ návrh |
+| D-01 | ~~Príbeh „Okno do minulosti“ – vzdelávací doplnok pre múzeá~~ | – | – | 02.11.2026 | ❌ nahradené D-07 |
+| D-02 | ~~Webová stránka namiesto natívnej aplikácie~~ | – | – | 02.11.2026 | ❌ nahradené D-08 |
+| D-03 | ~~Dáta 3D modelu priamo v QR kóde (v URL za `#`)~~ | – | – | 02.11.2026 | ❌ nahradené D-09 |
+| D-04 | Dokumentácia na GitHub Pages | zadarmo, bez servera, rovnaký repozitár ako kód | vlastný server | 26.10.2026 | ✅ |
+| D-05 | Kód aplikácie v priečinku `src/` v tom istom repozitári | jeden odkaz pre vyučujúceho, dokumentácia a kód spolu | samostatný repozitár | 02.11.2026 | ✅ |
+| D-06 | ~~Zobrazenie cez three.js / `model-viewer`~~ | – | – | 02.11.2026 | ❌ nahradené D-08 |
+| **D-07** | **Zmena zamerania: turistická hra so zbieraním AR postavičiek namiesto vzdelávacieho nástroja pre múzeá** | funkčný prototyp (kocka na QR) ukázal, že AR v priestore je silnejší zážitok ako samotný model; motivácia k pohybu je širší problém; obce a regióny už dnes platia za QR kódy na trasách | pokračovať s múzeom („Okno do minulosti“); spojiť obe myšlienky (odložené) | 02.11.2026 | ✅ |
+| **D-08** | **Natívna Android aplikácia v Kotline s ARCore** | AR so sledovaním priestoru, zbierka uložená v telefóne, plná kontrola nad umiestnením postavičky; tím už má funkčný prototyp | webová aplikácia (WebXR – slabšia podpora), Unity (väčšia aplikácia, nová technológia pre tím) | 02.11.2026 | ✅ |
+| **D-09** | **QR kód nesie len identifikátor zastávky, postavičky sú uložené v aplikácii** | kód je malý a ľahko čitateľný; postavičky môžu byť detailné; funguje offline | 3D model priamo v QR (kapacita max. cca 3 KB) | 02.11.2026 | ✅ |
+| D-10 | Overenie polohy cez GPS ako bonus | bráni „zbieraniu z gauča“, ale nie je nutné pre MVP | povinné GPS od začiatku | [dátum] | ⏳ návrh |
+| **D-11** | **QR kódy na trase tlačíme na 3D tlačiarni v laboratóriu** | vedúci odporučil použiť technológiu z laboratória; doska z plastu vydrží dážď lepšie ako papier; kód sa vygeneruje z toho istého PDF, takže je rovnaký | zalaminovaný papier, UV odolné nálepky | 23.11.2026 | ✅ |
+| **D-12** | **QR dosky pre Creality K1C: 1,75 mm, vystúpené štvorčeky, výšky na celé vrstvy 0,35 mm; jednofarebná aj dvojfarebná verzia** | v laboratóriu je K1C s jednou tryskou – dve farby len výmenou filamentu medzi vrstvami, zapustené štvorčeky (inlay) by potrebovali viacfarebnú tlačiareň; ~22 cm³ filamentu na dosku namiesto ~39 cm³ | zapustené štvorčeky (inlay), doska 2,8 mm (2 + 0,8 mm) | 30.11.2026 | ✅ |
 
-Legenda: ✅ prijaté · ⏳ návrh · ❌ zrušené (ponechané kvôli histórii)
+Legenda: ✅ prijaté · ⏳ návrh · ❌ zrušené (ponechané kvôli histórii). Rozhodnutia značíme **D-xx**, riziká v [Risks](./04.Risks/index.md) **Rxx**.
 
 ---
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

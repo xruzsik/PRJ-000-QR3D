@@ -151,7 +151,7 @@ Podrobné termíny sú v [Plans & Milestones](../02.Plans-Milestones/index.md).
 
 - Vývoj prebieha vo vetve `dev`, väčšie úlohy vo vetvách `feature/nazov-ulohy`.
 - Do `main` sa zlučuje cez Pull Request, keď je časť hotová – z `main` sa publikuje web.
-- Kód aplikácie je v priečinku `app/` v koreni repozitára.
+- Kód aplikácie je v priečinku `src/` v koreni repozitára.
 
 ---
 **Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../../index.md)

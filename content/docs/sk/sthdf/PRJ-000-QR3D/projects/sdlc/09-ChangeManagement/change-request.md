@@ -23,10 +23,10 @@ guid: "941d0416-5367-4050-82d2-4bf66c971793"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "change request"
+title: "Change Request"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Šablóna žiadosti o zmenu a schválené žiadosti projektu Postavičky na trase."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,29 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 🔄 Change Request
+# 📨 Change Request
 
-Popíš navrhovanú zmenu, dôvod, priority a schvaľovanie.
+## Šablóna
+
+| Pole | |
+|------|---|
+| ID | CR-xx |
+| Navrhol / dátum | |
+| Popis zmeny | |
+| Dôvod | |
+| Dotknuté časti | kód / `route.json` / tlačené kódy / dokumentácia / testy |
+| Rozhodnutie | schválené / zamietnuté / odložené |
+
+## Žiadosti
+
+| ID | Zmena | Dôvod | Rozhodnutie |
+|----|-------|-------|-------------|
+| CR-01 | Zameranie z *Okno do minulosti* na *Postavičky na trase* | jasnejší používateľ a dôvod hrať; rovnaký technický základ | ✅ tímom (9.11.), čaká na schválenie vyučujúcim |
+| CR-02 | Postavičky sprevádzajú hráča namiesto státia pri kóde | silnejší zážitok, kódy na stĺpikoch | ✅ (16.11.), US-16 |
+| CR-03 | Obsah trasy z kódu do JSON | zmena obsahu bez programovania (US-11) | ✅ (16.11.) |
+| CR-04 | QR kódy 25 × 25 modulov namiesto 21 × 21 | 21 × 21 sa pri naklonení nedali spoľahlivo určiť | ✅ (23.11.), treba znova vytlačiť `animals.pdf` |
+| CR-05 | Odstrániť sieťové oprávnenia | NFR-08, ML Kit odosielal anonymné štatistiky | ✅ (23.11.) |
+| CR-06 | Testovať len na jednom telefóne | druhý Android v tíme nemá ARCore, iPhone aplikáciu nespustí | ✅ (23.11.), NFR-05 nesplnené |
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

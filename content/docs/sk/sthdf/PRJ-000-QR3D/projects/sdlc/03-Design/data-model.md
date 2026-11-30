@@ -23,10 +23,10 @@ guid: "9c6c88d7-cf54-4c0d-a478-9927c8cd24a5"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "data model"
+title: "Data Model"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Dátový model: obsah QR kódu, súbor trasy route.json a uložená zbierka."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,7 +135,34 @@ fm_reserved2: ""
 
 # 🗃️ Data Model
 
-Entity, vzťahy, kľúče – stručný ER/diagram a popis.
+## Obsah QR kódu
+
+Kód nesie len identifikátor: `smvit-ar:<id>`, napr. `smvit-ar:fox`. Všetko ostatné je v aplikácii, takže zmena modelu, príbehu alebo umiestnenia nevyžaduje novú tlač. Kódy sú vždy aspoň 25 × 25 modulov, s opravou chýb Q.
+
+## Súbor trasy `route.json`
+
+`src/app/src/main/assets/route.json` ([zobraziť](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/app/src/main/assets/route.json))
+
+| Pole | Význam |
+|------|--------|
+| `name`, `lengthKm`, `minutes` | názov trasy, dĺžka a čas pre úvodnú obrazovku (dĺžka a čas voliteľné) |
+| `standOnGround` | `true`: postavičky stoja na zemi pod kódom (kódy na stĺpikoch) |
+| `stops` | id postavičiek na zbieranie, v poradí chôdze; všetky = odznak |
+| `aliases` | ďalšie vytlačené kódy, ktoré ukážu existujúcu postavičku (dočasne testovacie kódy) |
+| `characters` | zoznam postavičiek, každá s poľami nižšie |
+| `id`, `name` | id v kóde (a–z, 0–9, _), meno na obrazovke |
+| `model` | GLB model v `assets/models/` |
+| `qrSizeMeters` | tlačená veľkosť kódu (0,10) – z nej sa počíta vzdialenosť |
+| `modelSizeMeters`, `roamSizeMeters` | veľkosť pri kóde a pri sprevádzaní |
+| `offset` | posun voči kódu (x vpravo, y hore, z k hráčovi, otočenie) |
+| `animations` | názvy animácií v GLB: `idle`, `walk`, `run` |
+| `story` | príbeh – text alebo zoznam viet |
+
+Chyba v súbore zastaví aplikáciu pri štarte so správou, ktorá menuje postavičku a pole; to isté hlásia unit testy. Úplný popis: [`src/README.md`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/README.md).
+
+## Zbierka v telefóne
+
+Android `SharedPreferences` „collection“, kľúč `found` = množina id nájdených postavičiek. Žiadne osobné údaje, nič sa neodosiela (NFR-08). Postavičky odstránené z trasy sa do počtu nezarátajú.
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

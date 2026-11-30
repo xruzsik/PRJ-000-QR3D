@@ -23,10 +23,10 @@ guid: "87392b7f-3227-44af-92ce-ec87cea26201"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "qa checklist"
+title: "QA Checklist"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Kontrolný zoznam pred vydaním a pred testom na trase."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,26 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 🧪 QA Checklist
+# ☑️ QA Checklist
 
-Kontrolný zoznam kvality (lint, bezpečnosť, accessibility, performance).
+## Pred každým vydaním (build pre testerov)
+
+- [ ] `./gradlew :app:testDebugUnitTest` – všetky testy prechádzajú
+- [ ] aplikácia sa spustí bez pádu, úvodná obrazovka ukazuje správny názov a zastávky
+- [ ] všetky postavičky trasy sa dajú naskenovať (z papiera aj 3D dosky)
+- [ ] zbierka ostane po reštarte; odznak po poslednej postavičke
+- [ ] v režime lietadlo všetko funguje
+- [ ] zlúčený manifest nemá `INTERNET` ani `ACCESS_NETWORK_STATE`
+- [ ] príbehy skontrolované (pravopis, zrozumiteľné pre 8-ročného)
+
+## Pred testom na trase
+
+- [ ] v `route.json`: `lengthKm`, `minutes`, `standOnGround: true`, odstránené dočasné `aliases`
+- [ ] QR kódy 10 cm, 25 × 25 modulov, zalaminované alebo 3D tlačené, rovné
+- [ ] kódy na stĺpikoch v rovnakom poradí ako `stops`
+- [ ] telefón nabitý, nie horúci (`adb shell dumpsys thermalservice` ukáže stav 0 alebo 1)
+- [ ] zastávky len na značenom chodníku (NFR-09)
+- [ ] dotazník pre testerov pripravený
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

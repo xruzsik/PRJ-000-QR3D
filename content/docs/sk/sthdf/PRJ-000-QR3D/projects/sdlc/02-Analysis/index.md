@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "02 Analysis"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Analýza: ako požiadavky na hru Postavičky na trase premeniť na technické riešenie a či je to uskutočniteľné."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,17 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 02 Analysis
+# 🔍 02 Analysis
 
-Analýza uskutočniteľnosti, rizík a alternatív riešenia.
+Z požiadaviek ([01 Requirements](../01-Requirements/index.md)) vyplývajú tri technické otázky:
+
+1. **Ako zistiť, kde v priestore je QR kód** – aby postavička stála pri ňom a pri obchádzaní sa nehýbala (US-01, NFR-03).
+2. **Ako to celé spustiť bez internetu** na bežnom telefóne (US-05, NFR-04, NFR-08).
+3. **Ako meniť obsah trasy bez zmeny kódu** (US-11, NFR-11).
+
+Odpovede a porovnanie možností sú v [štúdii uskutočniteľnosti](./feasibility-study.md). Širšia analýza (trh, konkurencia, používatelia): [D3 Analysis](../../7ds/03.D3-Analysis/index.md).
+
+- [📊 Feasibility Study](./feasibility-study.md)
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

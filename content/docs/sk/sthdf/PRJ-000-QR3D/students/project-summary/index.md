@@ -153,8 +153,8 @@ fm_reserved2: ""
 
 | ST ID | Meno | Rola v tíme | Kompetencie |
 |-------|------|-------------|-------------|
-| ST043 | Dániel Ruzsik | Project Lead, Architect | koordinácia, dokumentácia (7Ds, SDLC, Q12) |
-| ST045 | Lukáš Šebök | Designer, Developer | Android aplikácia (Kotlin, ARCore), 3D postavičky (Blender, GLB), UI aplikácie, príprava QR kódov na tlač |
+| ST043 | Dániel Ruzsik | Project Lead, Architect, 3D tlač | koordinácia tímu a termínov; dokumentácia (7Ds, SDLC, Q12, Project Summary, pitch); QR kódy na 3D tlač: prevod tlačových hárkov na STL dosky (skript `qr_pdf_to_stl.py`), príprava v sliceri a tlač plastových dosiek pre trasu na tlačiarni Creality K1C |
+| ST045 | Lukáš Šebök | Developer, Designer | Android aplikácia (AR, výpočet polohy QR kódu, sprevádzanie hráča, úvodná obrazovka, zbierka, `route.json`); 3D postavičky (výber modelov CC0, prevod do GLB, animácie); 2D QR kódy na papier (PDF) na testovanie; testovanie na telefóne Samsung Galaxy A53 |
 
 ## 3️⃣ Motivácia tímu
 

@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "05 Testing"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Testovanie aplikácie Postavičky na trase: unit testy, testy na telefóne a v teréne."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,19 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 05 Testing
+# 🧪 05 Testing
 
-Overenie kvality – test cases, QA, výsledky.
+Tri úrovne:
+
+1. **Unit testy na PC** (57 testov) – geometria a poloha QR kódu, sprevádzanie, `route.json`, tipy, zbierka. Spúšťajú sa pri každej zmene: `./gradlew :app:testDebugUnitTest`.
+2. **Testy na telefóne** (Galaxy A53) – pri stole, z papiera aj z obrazovky notebooku; vyhodnotené z logov aplikácie (`adb logcat`, značka `SmvitAR`).
+3. **Testy v teréne a s používateľmi** – čitateľnosť, slnko, posun, trasa s 3–5 testermi (M5, M8).
+
+- [✅ Test Cases](./test-cases.md)
+- [📊 Test Results](./test-results.md)
+- [☑️ QA Checklist](./qa-checklist.md)
+
+Plán testov s metrikami: [D6 Verification & Testing](../../7ds/06.D6-Verification-Testing/index.md).
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

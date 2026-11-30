@@ -23,10 +23,10 @@ guid: "6b5aff3d-b2b6-4fa7-945f-014d57bc605c"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "test cases"
+title: "Test Cases"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Testovacie scenáre pre aplikáciu Postavičky na trase."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,7 +135,32 @@ fm_reserved2: ""
 
 # ✅ Test Cases
 
-Zoznam test scenárov (ID, názov, kroky, očakávaný výsledok).
+Manuálne testy na telefóne a v teréne sú vedené v [D6](../../7ds/06.D6-Verification-Testing/index.md) ako **T1–T12** (čitateľnosť QR, offline, čas zobrazenia, stabilita, zariadenia, zbierka, cudzí kód, svetlo, úvodná obrazovka, nápoveda, 3D tlačená doska, prehriatie). Výsledky: [Test Results](./test-results.md).
+
+## Automatické testy (unit)
+
+| Trieda | Počet | Čo overuje |
+|--------|-------|------------|
+| `QrPoseSolverTest` | 2 | poloha kódu zo 4 rohov, aj so šumom |
+| `QrOrientationTest` | 7 | ktorý roh je ktorý, pre 21–41 modulov a všetky natočenia |
+| `FramesAndFilterTest` | 9 | prevody súradníc, filter zhodných meraní |
+| `OnGroundTest` | 2 | postavička na zemi pod kódom na stĺpiku |
+| `PoseSmootherTest` | 3 | plynulý pohyb |
+| `CompanionTest` | 8 | sprevádzanie: krok, cval, túlanie, návrat po skoku súradníc |
+| `ScanPacerTest` | 3 | ako často čítať QR (pri kóde, cestou, pri prehriatí) |
+| `CatalogTest` | 11 | skutočný `route.json`: modely a animácie existujú, chyby hlásia miesto |
+| `JsonTest` | 3 | čítačka JSON |
+| `SearchHintTest` | 4 | kedy a aký tip |
+| `TrailProgressTest` | 5 | zbierka a odznak |
+
+## Regresné scenáre z vývoja
+
+| ID | Scenár | Očakávanie | Prečo vznikol |
+|----|--------|------------|---------------|
+| R1 | Naskenovať kód naklonený o 45° | postavička sa objaví, žiadne „rejected ... reprojection“ v logu | kódy 21 × 21 modulov sa pri naklonení zamietali |
+| R2 | Kód otočený o 90° na stole | postavička stojí rovnako ako pri neotočenom | ML Kit číslujú rohy podľa obrazu, nie kódu |
+| R3 | Zakryť objektív na 3 s | tip „je tu príliš tma...“ | US-07 |
+| R4 | Chybný `route.json` (preklep v poli) | unit test aj aplikácia ohlásia postavičku a pole | US-11 |
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

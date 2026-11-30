@@ -23,10 +23,10 @@ guid: "2715ef61-eb73-4a67-9b59-0e9a6e9973af"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "09 ChangeManagement"
+title: "09 Change Management"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Ako sa v projekte Postavičky na trase navrhujú, posudzujú a zaznamenávajú zmeny."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,16 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 09 ChangeManagement
+# 🔁 09 Change Management
 
-Riadenie zmien: change log, impact analýza, CR proces.
+Postup pri zmene:
+
+1. **Návrh** – kto zmenu chce a prečo: [Change Request](./change-request.md).
+2. **Posúdenie** – čo zmena ovplyvní (kód, obsah, tlačené kódy, dokumentácia, testy): [Impact Analysis](./impact-analysis.md).
+3. **Realizácia** – na vetve `dev`, s unit testami a testom na telefóne.
+4. **Záznam** – [Change Log](./change-log.md) a commit v gite.
+
+Najväčšia zmena projektu doteraz bola zmena zamerania z *Okno do minulosti* na *Postavičky na trase* (9.11.2026).
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

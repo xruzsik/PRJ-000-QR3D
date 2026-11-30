@@ -23,10 +23,10 @@ guid: "08fbf889-bb63-4120-8de5-1099b59e589c"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "api reference"
+title: "API Reference"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Rozhrania aplikácie: obsah QR kódu, súbor trasy a hlavné triedy."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,33 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 🔌 API Reference
+# 📘 API Reference
 
-Endpointy, payloady, príklady požiadaviek a odpovedí.
+Aplikácia nemá sieťové API ani server. Jej „rozhrania“ sú tri:
+
+## 1. QR kód
+
+`smvit-ar:<id>` – napr. `smvit-ar:fox`. Iný obsah aplikácia ohlási ako *„Neznámy kód: ...“*. Tlačená veľkosť musí zodpovedať `qrSizeMeters` v `route.json`.
+
+## 2. Súbor trasy
+
+`app/src/main/assets/route.json` – formát v [Data Model](../03-Design/data-model.md) a [`src/README.md`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/README.md).
+
+## 3. Hlavné triedy (pre vývojára)
+
+| Trieda | Verejné rozhranie |
+|--------|-------------------|
+| `Catalog` | `Catalog.load(assets)`, `fromJson(text)`, `forPayload(payload)`, `byId(id)`, `trail`, `standOnGround` |
+| `QrScanner` | `onFrame(frame)` raz za snímku; výsledok `QrSighting(payload, worldFromAnchor, reprojectionErrorPx, timestampNanos)`; `intervalNanos` sa dá meniť |
+| `QrPoseSolver` | `solve(corners, intrinsics, qrSizeMeters)` vráti poloha kódu voči kamere a chyba v px |
+| `QrPoseFilter` | `add(...)` vráti `Rejected` / `Collecting(count)` / `Stable(pose)` |
+| `Frames` | `upright(anchor)`, `onGround(upright, groundY)` |
+| `Companion` | `step(dt, player, playerForward, groundY)`, `pose`, `gait` |
+| `SearchHint` | `update(now, searching, readyToScan, failure)` vráti tip alebo `null` |
+| `ScanPacer` | `intervalNanos(now, followingACode, hot)` |
+| `TrailProgress` | `find(id)` vráti nový stav, či je nová, či získal odznak |
+
+Unit testy v `app/src/test/` ukazujú použitie každej z nich.
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

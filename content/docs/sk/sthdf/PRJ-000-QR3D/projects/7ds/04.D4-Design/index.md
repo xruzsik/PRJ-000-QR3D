@@ -136,27 +136,27 @@ fm_reserved2: ""
 
 # D4 – Design
 
-*Stav: návrh aktualizovaný podľa implementácie (16.11.2026). Ako je to naozaj spravené, opisuje [D5 – Implementation](../05.D5-Implementation/index.md). Diagram architektúry v draw.io treba prekresliť podľa tohto návrhu.*
+*Stav: návrh aktualizovaný podľa implementácie (16.11.2026). Ako je to naozaj spravené, opisuje [D5 – Implementation](../05.D5-Implementation/index.md).*
 
 ## 🏗️ Architektúra
 
-```text
- TERÉN                         ANDROID APLIKÁCIA (Kotlin + ARCore)
- ┌──────────────┐   kamera    ┌───────────────────────────────────────────────┐
- │              │             │ 0. úvodná obrazovka → Začať (kamera až potom)  │
- │  QR kód na   │ ──────────▶ │ 1. AR kamera (ARCore, bez rovín a hĺbky)       │
- │  zastávke    │             │ 2. ML Kit → obsah kódu + 4 rohy                │
- │„smvit-ar:fox“│             │ 3. vlastný výpočet polohy kódu (rohy+veľkosť)  │
- └──────────────┘             │ 4. postavička vedľa kódu (posun), potom ide    │
-                              │    s hráčom                                    │
-                              │ 5. uloženie do zbierky → odznak                │
-                              └──────────────┬────────────────────────────────┘
-                                             │ všetko lokálne v telefóne
-                              ┌──────────────▼───────────────┐
-                              │ trasa (assets/route.json) +  │
-                              │ modely postavičiek (GLB)     │
-                              │ zbierka (SharedPreferences)  │
-                              └──────────────────────────────┘
+```mermaid
+flowchart TB
+  qr["Terén: QR kód na zastávke<br/>smvit-ar:fox"]
+  subgraph app["Android aplikácia (Kotlin, ARCore)"]
+    start["Úvodná obrazovka<br/>kamera až po Začať"]
+    cam["AR kamera<br/>ARCore, bez rovín a hĺbky"]
+    mlkit["ML Kit: obsah kódu a 4 rohy"]
+    pose["Výpočet polohy kódu<br/>z rohov a tlačenej veľkosti"]
+    char["Postavička pri kóde,<br/>potom ide s hráčom"]
+    coll["Zbierka a odznak"]
+    start --> cam --> mlkit --> pose --> char --> coll
+  end
+  data[("V telefóne: route.json,<br/>GLB modely, zbierka")]
+  qr -- kamera --> cam
+  data -.- pose
+  data -.- char
+  coll -.- data
 ```
 
 Aplikácia nepotrebuje server ani internet – trasa, postavičky aj zbierka sú v telefóne.

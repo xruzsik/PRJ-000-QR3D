@@ -23,10 +23,10 @@ guid: "cb3a164c-461c-4ee5-9305-5bb6f010a7eb"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "test results"
+title: "Test Results"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Výsledky testov aplikácie Postavičky na trase (unit testy a testy na telefóne)."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,7 +135,23 @@ fm_reserved2: ""
 
 # 📊 Test Results
 
-Zhrnutie výsledkov testovania (reporty, screenshoty, metriky).
+## Unit testy
+
+**57 / 57 prechádza** (vetva `dev`, `fc3223b`, 23.11.2026), `./gradlew :app:testDebugUnitTest`.
+
+## Testy na telefóne (Samsung Galaxy A53, pri stole)
+
+| Test | Dátum | Výsledok |
+|------|-------|----------|
+| T2 Offline | 11/2026 | ✅ hra prešla v režime lietadlo; od 23.11. nemá aplikácia sieťové oprávnenia vôbec |
+| T3 Čas zobrazenia | 23.11. | ✅ prvá postavička 2,4–3,3 s od začiatku sledovania ARCore; ďalšie do 1–4 s (QR z papiera aj obrazovky). Čas od namierenia rukou sa nemeral |
+| T6 Zbierka | 16.11. | ✅ po zatvorení a znovuotvorení ukazuje úvodná obrazovka nájdené postavičky s ✓ |
+| T9 Úvodná obrazovka | 16.11. | ✅ zastávky, ✓ a „???“, *Pokračovať*, kamera až po ťuknutí, Späť vráti na úvod |
+| T10 Nápoveda | 16.–23.11. | 🔄 tip „priblíž sa ku kódu...“ po 5 s bez kódu, zmizne po nájdení; tip pri zakrytom objektíve neoverený |
+| T12 Prehriatie | 23.11. | 🔄 upozornenie „Telefón je horúci...“ sa zobrazilo; pokles batérie za 30 min sa nemeral |
+| QR 25 × 25 vs. 21 × 21 | 23.11. | ✅ s 21 × 21 sa vlk a jeleň zamietali (chyba rohov 4–15 px), s 25 × 25 sa všetky 4 zvieratá chytili bez zamietnutia |
+
+Podrobnosti a ďalšie testy: [D6](../../7ds/06.D6-Verification-Testing/index.md). Zatiaľ neotestované: T1, T4, T5, T7, T8, T11 a test na trase (M8).
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

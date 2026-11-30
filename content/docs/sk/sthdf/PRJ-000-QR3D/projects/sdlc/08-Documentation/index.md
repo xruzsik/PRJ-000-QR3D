@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "08 Documentation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Prehľad dokumentácie projektu Postavičky na trase."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,18 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 08 Documentation
+# 📚 08 Documentation
 
-Príručky, referencie a podklady na odovzdanie.
+| Pre koho | Dokument |
+|----------|----------|
+| Hráč, rodič, vedúci | [📖 User Guide](./user-guide.md) |
+| Správca trasy | [Release Procedure – Trasa](../06-Deployment/release-procedure.md), [Data Model](../03-Design/data-model.md) |
+| Vývojár | [`src/README.md`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/README.md), [API Reference](./api-reference.md), [Code Structure](../04-Implementation/code-structure.md) |
+| Vyučujúci, tím | [7Ds](../../7ds/index.md), [Project Summary](../../../students/project-summary/index.md), [Project Outcomes](../../../students/project-outcomes/index.md) |
+| Ostatní študenti | [KNIFE článok](../../../students/knowledge-contribution/index.md) |
+
+- [📘 API Reference](./api-reference.md)
+- [📖 User Guide](./user-guide.md)
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

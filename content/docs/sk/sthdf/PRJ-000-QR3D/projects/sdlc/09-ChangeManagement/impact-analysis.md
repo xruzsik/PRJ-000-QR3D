@@ -23,10 +23,10 @@ guid: "fd2be7e6-fbf4-498f-8377-e97318ca308b"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "impact analysis"
+title: "Impact Analysis"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Dopad hlavných zmien projektu Postavičky na trase na kód, obsah, tlač a dokumentáciu."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,16 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 📐 Impact Analysis
+# 🔎 Impact Analysis
 
-Aký dopad má zmena na rozsah, čas, náklady, riziká a kvalitu.
+| Zmena | Kód | Obsah / tlač | Dokumentácia | Testy | Riziko |
+|-------|-----|--------------|--------------|-------|--------|
+| CR-01 Nové zameranie | základ (QR kód, poloha, 3D model) bez zmeny; pribudla zbierka, odznak, príbehy | nové modely zvierat, nové kódy | 7Ds, Project Summary, pitch prepísané | nové testy zbierky | čaká na schválenie vyučujúcim |
+| CR-02 Sprevádzanie | nový modul `companion/`, odhad podlahy | `roamSizeMeters`, animácie chôdze v GLB | D4, D5, US-16 | `CompanionTest` | skoky súradníc ARCore, riešené návratom k hráčovi |
+| CR-03 `route.json` | `Catalog.kt`, `Json.kt` | obsah presunutý do JSON | README, D5, US-11, NFR-11 | `CatalogTest`, `JsonTest` | chyba v súbore zastaví aplikáciu, preto jasná správa a test |
+| CR-04 QR 25 × 25 | nástroj `qrsheet` | **nová tlač** `animals.pdf` a STL dosiek | README, D6 | regresný scenár R1 | staré výtlačky nefungujú pod uhlom |
+| CR-05 Bez siete | manifest | - | D5, NFR-08 | QA checklist | žiadne (aplikácia bola offline už predtým) |
+| CR-06 Jeden telefón | - | - | D6 T5, NFR-05, riziká | - | správanie na iných telefónoch neoverené |
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

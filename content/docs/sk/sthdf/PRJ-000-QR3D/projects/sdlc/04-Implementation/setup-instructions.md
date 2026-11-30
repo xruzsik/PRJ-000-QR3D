@@ -23,10 +23,10 @@ guid: "a6e67521-3682-4a1b-ae79-533fa225b31f"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "setup instructions"
+title: "Setup Instructions"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Ako zostaviť a nainštalovať aplikáciu Postavičky na trase z čistého klonu repozitára."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,7 +135,27 @@ fm_reserved2: ""
 
 # ⚙️ Setup Instructions
 
-Kroky na spustenie projektu lokálne (prerequisites, príkazy, env).
+Potrebné: JDK 17+, Android SDK s platformou `android-37` a build-tools `37.0.0` (najľahšie cez Android Studio), telefón s ARCore a zapnutým USB ladením.
+
+```bash
+git clone https://github.com/xruzsik/PRJ-000-QR3D.git
+cd PRJ-000-QR3D
+git checkout dev
+cd src
+./gradlew :app:assembleDebug        # APK: app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:testDebugUnitTest    # unit testy
+./gradlew :app:installDebug         # inštalácia do pripojeného telefónu
+```
+
+Ak `installDebug` padá na prerušenom USB spojení (APK má ~100 MB), funguje priamo:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Tlač QR kódov: `./gradlew :qrsheet:run --args="content/markers/new.pdf 100 smvit-ar:<id>"`.
+
+Úplný návod (pridanie postavičky, formát `route.json`, lokálne nástroje v `src/tools/`, poznámky k Galaxy A53): [`src/README.md`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/README.md).
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

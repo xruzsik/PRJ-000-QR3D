@@ -23,10 +23,10 @@ guid: "120b84af-8afb-42d0-8945-ace977b562a1"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "demo links"
+title: "Demo Links"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Odkazy na kód, dokumentáciu, QR kódy a ukážky projektu."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,7 +135,17 @@ fm_reserved2: ""
 
 # 🔗 Demo Links
 
-URL na demo, živé prostredie alebo prezentáciu videa.
+| Čo | Odkaz |
+|----|-------|
+| Repozitár | https://github.com/xruzsik/PRJ-000-QR3D |
+| Kód aplikácie (vetva `dev`) | [`src/`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src) |
+| Návod na build | [`src/README.md`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/README.md) |
+| Dokumentácia online (GitHub Pages, z vetvy `main`) | https://xruzsik.github.io/PRJ-000-QR3D/ |
+| QR kódy na tlač | [`animals.pdf`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/content/markers/animals.pdf) |
+| QR dosky na 3D tlač | [`content/markers/3d/`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src/content/markers/3d) |
+| Video / screenshoty z trasy | _(doplniť po teste na trase)_ |
+
+Na vyskúšanie stačí otvoriť `animals.pdf` na obrazovke (jedna strana naraz, bez posúvania) a naskenovať ho aplikáciou.
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

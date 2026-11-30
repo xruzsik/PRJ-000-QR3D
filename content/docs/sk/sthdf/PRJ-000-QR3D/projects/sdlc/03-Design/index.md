@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "03 Design"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Návrh hry Postavičky na trase: architektúra, dátový model trasy a obrazovky."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,13 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 03 Design
+# 🏗️ 03 Design
 
-Návrh architektúry, dátového modelu a používateľského rozhrania.
+Návrh riešenia. Hlavný dokument je [D4 Design](../../7ds/04.D4-Design/index.md); tu sú jeho časti rozpísané:
+
+- [🗺️ Architektúra](./architecture-diagram.md) – z čoho sa aplikácia skladá a ako tečú dáta od kamery k postavičke
+- [🗃️ Dátový model](./data-model.md) – súbor trasy `route.json`, obsah QR kódu, uložená zbierka
+- [📱 Obrazovky](./ui-mockups.md) – úvodná obrazovka, AR obrazovka, zbierka, odznak
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

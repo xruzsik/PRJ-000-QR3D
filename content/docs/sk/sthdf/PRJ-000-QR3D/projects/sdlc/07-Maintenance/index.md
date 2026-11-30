@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "07 Maintenance"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Údržba aplikácie Postavičky na trase a obsahu trasy po nasadení."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,18 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 07 Maintenance
+# 🔧 07 Maintenance
 
-Údržba, drobné vylepšenia a plán aktualizácií.
+**Bežná údržba trasy** (bez programovania):
+- výmena poškodeného kódu: znova vytlačiť z `animals.pdf` alebo STL – kód nesie len `smvit-ar:<id>`, takže je rovnaký,
+- úprava príbehu, veľkosti alebo umiestnenia postavičky: zmena v `route.json` a nový build,
+- nová zastávka: GLB model + záznam v `route.json` + nový kód (US-11).
+
+**Údržba aplikácie:** aktualizácie knižníc (ARCore, ML Kit, SceneView) a kontrola na telefóne podľa [QA Checklist](../05-Testing/qa-checklist.md).
+
+**Diagnostika:** aplikácia zapisuje do logu (značka `SmvitAR`) stav ARCore, zachytenie kódov, tipy, teplotu telefónu a skoky súradníc: `adb logcat -s SmvitAR`.
+
+- [📈 Improvement Log](./improvement-log.md)
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

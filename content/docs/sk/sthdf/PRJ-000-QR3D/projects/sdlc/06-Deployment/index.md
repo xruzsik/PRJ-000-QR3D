@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "06 Deployment"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Ako sa aplikácia Postavičky na trase dostane do telefónu a QR kódy na trasu."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,15 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 06 Deployment
+# 🚀 06 Deployment
 
-Nasadenie do prostredia / prezentácia MVP.
+Nasadenie má dve časti:
+
+1. **Aplikácia** – APK sa nainštaluje do telefónu (zatiaľ cez USB, nie cez Google Play). Postup: [Release Procedure](./release-procedure.md).
+2. **Trasa** – QR kódy sa vytlačia (papier, laminovanie, alebo 3D tlač) a pripevnia na stĺpiky v poradí zastávok.
+
+- [📦 Release Procedure](./release-procedure.md)
+- [🔗 Demo Links](./demo-links.md)
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)

@@ -72,7 +72,7 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-16 18:00"
+modified: "2026-11-30 15:29"
 
 # Stav dokumentu – default "backlog"
 status: "backlog"
@@ -141,17 +141,17 @@ fm_reserved2: ""
 | # | Test | Postup | Očakávaný výsledok | Výsledok |
 |---|------|--------|--------------------|----------|
 | T1 | Čitateľnosť QR | QR 5 / 10 / 15 cm, vzdialenosť 0,5 / 1 / 2 m, rôzne uhly, vnútri aj vonku | 10 cm kód sa načíta z 1 m (metrika K1) | [doplniť] |
-| T2 | Offline režim | zapnúť režim lietadlo, prejsť celú hru | všetko funguje bez internetu | [doplniť] |
-| T3 | Čas zobrazenia | merať od namierenia na kód po zjavenie postavičky | do 3 s (K2) | [doplniť] |
+| T2 | Offline režim | zapnúť režim lietadlo, prejsť celú hru | všetko funguje bez internetu | ✅ hra prešla v režime lietadlo (11/2026); od 23.11. aplikácia nemá sieťové oprávnenia |
+| T3 | Čas zobrazenia | merať od namierenia na kód po zjavenie postavičky | do 3 s (K2) | ✅ pri stole: prvá postavička 2,4–3,3 s od začiatku sledovania ARCore, ďalšie do 1–4 s (23.11.); čas od namierenia rukou sa nemeral |
 | T4 | Stabilita postavičky | obísť postavičku dookola, pohnúť mobilom | postavička zostane na mieste (K3) | [doplniť] |
 | T5 | Zariadenia | aspoň 2 rôzne telefóny s Androidom | funguje na oboch (K4) | [doplniť] |
-| T6 | Zbierka | získať 2 postavičky, zatvoriť a znova otvoriť aplikáciu | postavičky zostanú v zbierke | [doplniť] |
+| T6 | Zbierka | získať 2 postavičky, zatvoriť a znova otvoriť aplikáciu | postavičky zostanú v zbierke | ✅ po zatvorení a otvorení ukazuje úvodná obrazovka nájdené postavičky s ✓ (16.11.) |
 | T7 | Cudzí / poškodený QR | naskenovať iný QR kód alebo čiastočne zakrytý kód | aplikácia oznámi *„Neznámy kód: …“*, nespadne | [doplniť] |
 | T8 | Svetelné podmienky | test na priamom slnku, v tieni, pri zamračenom počasí | QR sa načíta a postavička sa zobrazí | [doplniť] |
-| T9 | Úvodná obrazovka | spustiť aplikáciu, nájsť 1 postavičku, vrátiť sa tlačidlom Späť | zastávky v poradí, nájdená s menom a ✓, ostatné „???“; tlačidlo *Pokračovať*; kamera beží až po ťuknutí (US-08, US-09) | [doplniť] |
-| T10 | Nápoveda | po *Začať* mieriť 5 s mimo kódu; potom zakryť objektív | zobrazí sa tip „priblíž sa ku kódu…“; so zakrytým objektívom po 2 s „je tu príliš tma…“; po nájdení kódu zmizne (US-07) | [doplniť] |
+| T9 | Úvodná obrazovka | spustiť aplikáciu, nájsť 1 postavičku, vrátiť sa tlačidlom Späť | zastávky v poradí, nájdená s menom a ✓, ostatné „???“; tlačidlo *Pokračovať*; kamera beží až po ťuknutí (US-08, US-09) | ✅ zastávky v poradí, ✓ a „???“, *Pokračovať*, kamera až po ťuknutí, Späť vráti na úvod (16.11.) |
+| T10 | Nápoveda | po *Začať* mieriť 5 s mimo kódu; potom zakryť objektív | zobrazí sa tip „priblíž sa ku kódu…“; so zakrytým objektívom po 2 s „je tu príliš tma…“; po nájdení kódu zmizne (US-07) | 🔄 tip „priblíž sa ku kódu“ po 5 s a zmiznutie po nájdení overené (log, 23.11.); tip pri zakrytom objektíve ešte neoverený |
 | T11 | 3D tlačená QR doska | vytlačiť na K1C jednu dosku (dvojfarebnú, prípadne aj jednofarebnú so začiernenými štvorčekmi); skontrolovať rozmer (QR 100 mm, doska 1,75 mm) a rovinnosť; naskenovať z 0,5 / 1 / 2 m, pod uhlom, na slnku aj v tieni; porovnať s papierom | kód sa načíta ako papierový (K1), postavička stojí na zemi pod kódom na stĺpiku | [doplniť] |
-| T12 | Prehriatie a batéria | 30 min hry vonku, raz aj pri nabíjaní; sledovať pokles batérie | pri prehriatí upozornenie „Telefón je horúci…“, aplikácia nespadne (NFR-07) | [doplniť] |
+| T12 | Prehriatie a batéria | 30 min hry vonku, raz aj pri nabíjaní; sledovať pokles batérie | pri prehriatí upozornenie „Telefón je horúci…“, aplikácia nespadne (NFR-07) | 🔄 upozornenie „Telefón je horúci“ sa zobrazilo pri prehriatí (23.11.); 30 min vonku a pokles batérie ešte nemerané |
 
 ## 🤖 Automatické testy (unit testy)
 

@@ -23,10 +23,10 @@ guid: "656c1cc2-7cfa-4bf1-934b-80690a587b9a"
 dao: "sthdf"
 
 # Názov zápisu – dopĺňa používateľ
-title: "code structure"
+title: "Code Structure"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Štruktúra repozitára a kódu aplikácie Postavičky na trase."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,26 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 🧩 Code Structure
+# 📁 Code Structure
 
-Katalóg modulov/komponentov, adresárová štruktúra a konvencie.
+| Priečinok / súbor | Obsah |
+|-------------------|-------|
+| `content/docs/` | táto dokumentácia (Docusaurus: 7Ds, SDLC, Q12, študenti) |
+| `src/` | Android aplikácia, samostatný Gradle projekt |
+| `src/app/src/main/java/com/smvit/ar/` | `MainActivity.kt`, `ArScreen.kt`, `TrailUi.kt` (obrazovky); `Catalog.kt`, `Json.kt` (`route.json`); `TrailProgress.kt`, `CollectionStore.kt` (zbierka, odznak); `SearchHint.kt` (tipy) |
+| `.../ar/qr/` | poloha QR kódu: solver, orientácia, filter, tempo čítania |
+| `.../ar/companion/` | sprevádzanie hráča, odhad podlahy |
+| `src/app/src/main/assets/` | `route.json` a `models/*.glb`: obsah trasy |
+| `src/app/src/test/` | unit testy (bežia na PC) |
+| `src/content/markers/` | `animals.pdf`, `qr-test-sheet.pdf`, `3d/*.stl` |
+| `src/content/qrsheet/` | nástroj na PC, ktorý z QR kódov urobí PDF na tlač |
+| `src/content/tools/` | prevod glTF na GLB, PDF na STL dosky |
+| `src/env.sh`, `studio.sh`, `gradlew` | voliteľné lokálne nástroje v `src/tools/` |
+| `src/README.md` | build, testy, formát `route.json` |
+
+Rozpis jednotlivých súborov s popisom: [D5 – Štruktúra kódu](../../7ds/05.D5-Implementation/index.md).
+
+**Zásady:** výpočty bez závislosti na Androide (geometria, poloha kódu, sprevádzanie, katalóg, tipy) sú v samostatných triedach a pokryté unit testami na PC. Obsah trasy je v dátach, nie v kóde.
 
 ---
-**Navigation:** [⬆️ Up](./index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](./index.md)

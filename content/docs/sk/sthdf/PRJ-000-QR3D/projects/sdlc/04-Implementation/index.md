@@ -26,7 +26,7 @@ dao: "sthdf"
 title: "04 Implementation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Implementácia aplikácie Postavičky na trase: štruktúra kódu, technológie a návod na build."
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-10-26 09:24"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-10-26 09:24"
+modified: "2026-11-30 15:27"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "draft"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -133,9 +133,13 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: PRJ-000-QR3D -->
 
-# 04 Implementation
+# 💻 04 Implementation
 
-Realizácia návrhu – kód, konfigurácia, pipeline.
+Aplikácia je v [`src/`](https://github.com/xruzsik/PRJ-000-QR3D/tree/dev/src) (vetva `dev`). Prehľad stavu a dôležitých rozhodnutí: [D5 Implementation](../../7ds/05.D5-Implementation/index.md).
+
+- [📁 Štruktúra kódu](./code-structure.md)
+- [🛠️ Použité technológie](./used-technologies.md)
+- [⚙️ Inštalácia a build](./setup-instructions.md)
 
 ---
-**Navigation:** [⬆️ Up](../index.md) · [🏠 Home](../index.md)
+**Navigation:** [⬆️ Up](../index.md)
